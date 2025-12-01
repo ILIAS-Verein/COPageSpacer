@@ -7,7 +7,7 @@
 <!-- language file start -->
 cmd_insert#:#Insert Spacer
 edit_input_field#:#Edit Spacer
-success#:#Operation Successful
 size#:#Height
-unit#:#Unit
 spacer#:#Space
+success#:#Operation Successful
+unit#:#Unit

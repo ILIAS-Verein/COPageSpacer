@@ -118,6 +118,7 @@ class ilCOPageSpacerPluginGUI extends ilPageComponentPluginGUI
             "size" => $this->factory->input()->field()->numeric($this->plugin->txt("size"))
                                                       ->withValue(($prop['size'] ?? 1))
                                                       ->withRequired(true)
+                                                      ->withAdditionalTransformation($this->refinery->int()->isLessThan(10000))
                                                       ->withAdditionalTransformation($this->refinery->int()->isGreaterThan(0)),
             "unit" => $this->factory->input()->field()->select($this->plugin->txt("unit"), array_combine($this->units, $this->units))
                                                       ->withValue($prop['unit'] ?? 'px')
@@ -134,9 +135,11 @@ class ilCOPageSpacerPluginGUI extends ilPageComponentPluginGUI
 
     public function getElementHTML($a_mode, array $a_properties, $plugin_version) : string
     {
-        $size = $a_properties['size'] ?? 1;
+        $size = (int)$a_properties['size'] ?? 1;
         $unit = $a_properties['unit'] ?? "px";
 
+        $unit = in_array($unit, $this->units) ? $unit : "px";
+        $size = 0 < $size && $size < 10000  ? $size : 1;
         $text = $a_mode === "edit" ? $this->plugin->txt("spacer") . " " . $size . $unit: "";
 
         return "<dic style='height: $size$unit; display:inline-block; width: 100%'>$text</dic>";
